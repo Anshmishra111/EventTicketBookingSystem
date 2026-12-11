@@ -10,13 +10,13 @@ The system enables users to register, authenticate with JWTs, browse and search 
 
 | Service / Resource | URL / Path |
 | --- | --- |
-| **Frontend SPA** | `http://localhost:5173` ([frontend/](frontend/README.md)) |
+| **Frontend SPA** | `http://localhost:5174` ([frontend/](frontend/README.md)) |
 | **Backend REST API** | `http://localhost:4000` ([backend/](backend/README.md)) |
 | **API Metadata** | `GET http://localhost:4000/` |
 | **Health & DB Check** | `GET http://localhost:4000/health` |
 | **Postman Collection** | [backend/postman_collection.json](backend/postman_collection.json) |
 
-### Frontend App Routes (`http://localhost:5173`)
+### Frontend App Routes (`http://localhost:5174`)
 | Page | Route | Access | Source |
 | --- | --- | --- | --- |
 | **Login** | `/login` | Public | [LoginPage.tsx](frontend/src/pages/LoginPage.tsx) |
@@ -34,13 +34,13 @@ The system enables users to register, authenticate with JWTs, browse and search 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────┐
 │                         Client Layer (Browser / Postman)                  │
-│   React 19 + Tailwind SPA (http://localhost:5173)  |  Postman Collection  │
+│   React 19 + Tailwind SPA (http://localhost:5174)  |  Postman Collection  │
 └───────────────────────────────┬───────────────────────────────┬───────────┘
                                 │ /api/* & /health              │ Direct HTTP
                                 ▼                               │
 ┌───────────────────────────────────────────────┐               │
 │   Vite Dev Server + Proxy (vite.config.ts)    │               │
-│   • Serves React SPA on :5173                 │               │
+│   • Serves React SPA on :5174                 │               │
 │   • Auto-starts backend if :4000 is idle      │               │
 │   • Proxies /api & /health → localhost:4000   │               │
 └───────────────────────────────┬───────────────┘               │
@@ -87,7 +87,7 @@ The system enables users to register, authenticate with JWTs, browse and search 
 
 ## Backend API & All Request Check Reference
 
-Base URL: **`http://localhost:4000`** (or via Vite proxy at **`http://localhost:5173`**).  
+Base URL: **`http://localhost:4000`** (or via Vite proxy at **`http://localhost:5174`**).  
 For protected routes, set header: `Authorization: Bearer <token>`.
 
 ### 1. Health & Discovery
@@ -159,7 +159,7 @@ npm run install:all
 # 2. Seed SQLite with demo accounts & sample upcoming events
 npm run seed
 
-# 3. Start Frontend (:5173) — automatically starts Backend (:4000) too
+# 3. Start Frontend (:5174) — automatically starts Backend (:4000) too
 npm run dev
 ```
 
@@ -249,14 +249,14 @@ npm run build
 
 ## Screenshots
 
-To preview the live application after running `npm run dev` at `http://localhost:5173`:
-- **Login & Registration (`/login`, `/register`)**: Sign-in and registration views with validation and demo quick-fill buttons.
+### Login Screen (`/login`)
+![Login Screen](screenshots/01-login.png)
+
+Other key screens available in the app (`npm run dev`):
 - **Upcoming Events Dashboard (`/`)**: Event grid with category badges, real-time seat availability, multi-criteria search/range filters, and disabled states for sold-out or past events.
 - **Book Tickets Modal**: Quantity stepper with live price calculation and instant seat count update.
 - **My Bookings (`/bookings`)**: Booking history with confirmed/cancelled badges and owner cancellation dialog.
 - **Admin Console (`/admin`)**: Event creation, update, deletion, and `+ Seats` replenishment controls.
-
-*(Place captured screenshots in a `screenshots/` folder and embed them here before final submission.)*
 
 ---
 
