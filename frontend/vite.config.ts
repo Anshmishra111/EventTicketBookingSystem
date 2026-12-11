@@ -28,7 +28,7 @@ function killProcessTree(child: ChildProcess | null): void {
     return;
   }
   if (process.platform === 'win32') {
-    execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], () => {});
+    execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], () => { });
   } else {
     child.kill('SIGTERM');
   }
@@ -97,6 +97,7 @@ export default defineConfig({
   plugins: [react(), autoStartBackendPlugin()],
   server: {
     port: 5174,
+    strictPort: true,
     proxy: {
       '/api': {
         target: 'http://localhost:4000',
