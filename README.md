@@ -179,6 +179,8 @@ npm run dev
 EventTicketBookingSystem/
 ├── package.json                       # Root scripts for backend + frontend
 ├── README.md                          # Full-stack documentation (this file)
+├── prompts/
+│   └── transcript_full.jsonl          # Unedited AI chat history export
 ├── backend/
 │   ├── README.md                      # Backend architecture & API guide
 │   ├── postman_collection.json        # Importable Postman test collection
@@ -214,7 +216,7 @@ EventTicketBookingSystem/
 
 ---
 
-## Testing & Verification
+## Test Report
 
 Run all tests, typechecks, and production builds from the repository root:
 
@@ -224,8 +226,58 @@ npm run typecheck
 npm run build
 ```
 
-- **Backend (`backend/tests/`)**: `3` suites, **33/33 tests passing** (`92.18%` statement/line coverage, `98.96%` function coverage via `npm --prefix backend run test:coverage`) against real temporary SQLite files, covering auth/RBAC, search filters, concurrency race protection, cancellation rules, and restart persistence.
-- **Frontend (`frontend/src/__tests__/`)**: `5` suites, **13/13 tests passing** via Vitest + React Testing Library (`jsdom`), covering auth flows, disabled sold-out/past states, booking modal updates, cancellation UI, and admin event management.
-- **TypeScript & Builds**: `npm run typecheck` and `npm run build` pass with zero errors.
+### Summary (`46 / 46` Tests Passing)
+
+| Layer | Runner | Suites | Passed | Coverage / Scope |
+| --- | --- | --- | --- | --- |
+| **Backend (`backend/tests/`)** | Vitest + Supertest (real file-backed SQLite) | 3 (`auth.test.ts`, `events.test.ts`, `bookings.test.ts`) | **33 / 33** | **92.18%** statements/lines, **98.96%** functions, **79.00%** branches (`npm --prefix backend run test:coverage`) |
+| **Frontend (`frontend/src/__tests__/`)** | Vitest + React Testing Library (`jsdom`) | 5 (`eventHelpers.test.ts`, `AuthPages.test.tsx`, `EventsPage.test.tsx`, `MyBookingsPage.test.tsx`, `AdminEventsPage.test.tsx`) | **13 / 13** | Pure helpers, auth validation, search/booking modal, cancellation rules, admin CRUD |
+| **Static Typecheck & Build** | `tsc --noEmit`, `tsc -b`, `vite build` | Backend + Frontend | **Passed (0 errors)** | Strict TypeScript compilation & Vite production bundle |
+
+### Backend Module Coverage (`npm --prefix backend run test:coverage`)
+
+| Module | % Stmts | % Branch | % Funcs | % Lines |
+| --- | --- | --- | --- | --- |
+| `src/modules/auth` | 100.00% | 88.88% | 100.00% | 100.00% |
+| `src/modules/events` | 94.42% | 82.56% | 100.00% | 94.42% |
+| `src/modules/bookings` | 94.59% | 79.54% | 100.00% | 94.59% |
+| `src/db/database.ts` | 90.32% | 60.00% | 100.00% | 90.32% |
+| `src/utils` | 100.00% | 100.00% | 100.00% | 100.00% |
+| **All Backend Files** | **92.18%** | **79.00%** | **98.96%** | **92.18%** |
+
+---
+
+## Screenshots
+
+To preview the live application after running `npm run dev` at `http://localhost:5173`:
+- **Login & Registration (`/login`, `/register`)**: Sign-in and registration views with validation and demo quick-fill buttons.
+- **Upcoming Events Dashboard (`/`)**: Event grid with category badges, real-time seat availability, multi-criteria search/range filters, and disabled states for sold-out or past events.
+- **Book Tickets Modal**: Quantity stepper with live price calculation and instant seat count update.
+- **My Bookings (`/bookings`)**: Booking history with confirmed/cancelled badges and owner cancellation dialog.
+- **Admin Console (`/admin`)**: Event creation, update, deletion, and `+ Seats` replenishment controls.
+
+*(Place captured screenshots in a `screenshots/` folder and embed them here before final submission.)*
+
+---
+
+## My AI Usage
+
+### AI Tools Used
+- **Google Gemini (IDE Coding Assistant)**: Used throughout the assessment for architecture brainstorming, boilerplate generation, test authoring, debugging, and documentation.
+
+### How I Used AI
+- **API & Database Architecture**: Used Gemini to structure the modular Express + TypeScript backend (`schema` → `repository` → `service` → `controller` → `routes`), design the SQLite schema with `node:sqlite`, and implement Zod request/query validation and JWT + RBAC middleware.
+- **Business Logic & Concurrency Safety**: Collaborated with Gemini to enforce atomic `BEGIN IMMEDIATE` transactions for zero-oversell ticket booking, store prices in integer cents with booking-time snapshots, and prevent privilege escalation on public registration.
+- **Test Suites**: Used Gemini to scaffold Vitest + Supertest backend integration tests (33 tests covering auth, search filters, concurrency races, deterministic time boundaries, and restart persistence) and Vitest + React Testing Library frontend tests (13 tests).
+- **Frontend SPA & Developer Experience**: Built the React + TypeScript + Tailwind CSS UI (`LoginPage`, `RegisterPage`, `EventsPage`, `MyBookingsPage`, `AdminEventsPage`), added a Vite proxy/autostart integration in `vite.config.ts`, and generated `backend/postman_collection.json`.
+- **Debugging & Documentation**: Used Gemini to resolve TypeScript strict errors (`ImportMeta.env`, Express v5 `req.params` typing), fix React Testing Library query collisions, troubleshoot Postman requests, and organize project documentation.
+
+### Reflection on Impact
+Using Gemini significantly accelerated repetitive TypeScript wiring, validation schemas, and test boilerplate, letting me focus on verifying domain invariants (unique event codes, past-event guards, owner-only cancellations, concurrency safety) and testing endpoints manually in Postman and the browser. All code and tests were verified locally via `npm test` (`46/46` passing), `npm run typecheck`, and `npm run build`.
+
+### Raw AI Chat History
+The unedited session export is archived in [`prompts/transcript_full.jsonl`](prompts/transcript_full.jsonl).
+
+---
 
 See [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md) for module-specific documentation.
