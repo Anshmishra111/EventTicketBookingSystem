@@ -252,11 +252,17 @@ npm run build
 ### Login Screen (`/login`)
 ![Login Screen](screenshots/01-login.png)
 
-Other key screens available in the app (`npm run dev`):
-- **Upcoming Events Dashboard (`/`)**: Event grid with category badges, real-time seat availability, multi-criteria search/range filters, and disabled states for sold-out or past events.
-- **Book Tickets Modal**: Quantity stepper with live price calculation and instant seat count update.
-- **My Bookings (`/bookings`)**: Booking history with confirmed/cancelled badges and owner cancellation dialog.
-- **Admin Console (`/admin`)**: Event creation, update, deletion, and `+ Seats` replenishment controls.
+### Upcoming Events Dashboard (`/`)
+![Upcoming Events Dashboard](screenshots/02-events.jpg)
+
+### Book Tickets Modal
+![Book Tickets Modal](screenshots/03-booking-modal.jpg)
+
+### My Bookings (`/bookings`)
+![My Bookings](screenshots/04-my-bookings.jpg)
+
+### Admin View & Controls
+![Admin View](screenshots/05-admin-console.jpg)
 
 ---
 
