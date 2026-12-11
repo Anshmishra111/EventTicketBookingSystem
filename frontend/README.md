@@ -21,7 +21,7 @@ Modern single-page application built with **React 19**, **TypeScript**, **Vite**
 ```bash
 cd frontend
 npm install
-npm run dev        # Start Vite dev server at http://localhost:5173
+npm run dev        # Start Vite dev server at http://localhost:5174
 npm test           # Run Vitest + React Testing Library suite
 npm run typecheck  # TypeScript check
 npm run build      # Production build to dist/
