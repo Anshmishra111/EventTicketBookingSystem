@@ -4,7 +4,7 @@ Modern single-page application built with **React 19**, **TypeScript**, **Vite**
 
 ## Features
 
-- **Authentication (`/login`, `/register`)**: Registration and sign-in with validation, API error handling, persistent JWT session verification (`GET /api/auth/me`), and quick-fill demo account buttons.
+- **Authentication (`/login`, `/register`)**: Registration and sign-in with validation, API error handling, in-memory JWT session (so every fresh visit opens `/login` first), and quick-fill demo account buttons.
 - **Upcoming Events Dashboard (`/`)**: Displays upcoming events with category badges, price, venue, date/time, and real-time seat counts.
 - **Search & Filter**: Filter events by `name`, `venue`, `category`, `startDate`/`endDate`, and `minPrice`/`maxPrice` via `GET /api/events/search`.
 - **Interactive Booking Modal**: Choose whole-number ticket quantities (`1..seatsAvailable`) with live total price calculation. The **Book** button automatically disables (`Sold Out` or `Event Started`) when unavailable.

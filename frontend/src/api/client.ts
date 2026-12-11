@@ -13,18 +13,21 @@ export class ApiError extends Error {
 }
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
-const TOKEN_STORAGE_KEY = 'stagepass_auth_token';
+const LEGACY_TOKEN_KEY = 'stagepass_auth_token';
+
+// Purge any legacy persisted token so every fresh link visit starts at Login/Register.
+if (typeof window !== 'undefined') {
+  window.localStorage.removeItem(LEGACY_TOKEN_KEY);
+}
+
+let inMemoryToken: string | null = null;
 
 export function getStoredToken(): string | null {
-  return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  return inMemoryToken;
 }
 
 export function setStoredToken(token: string | null): void {
-  if (token) {
-    window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
-  } else {
-    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
-  }
+  inMemoryToken = token;
 }
 
 interface RequestOptions extends Omit<RequestInit, 'body'> {

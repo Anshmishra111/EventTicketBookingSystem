@@ -70,7 +70,7 @@ The system enables users to register, authenticate with JWTs, browse and search 
 
 1. **Authentication & Role Protection**:
    - Users register via `POST /api/auth/register` (`USER` role by default; `ADMIN` requires `ADMIN_REGISTRATION_SECRET`) and sign in via `POST /api/auth/login` to receive a signed JWT.
-   - The frontend stores the token in `localStorage`, validates active sessions via `GET /api/auth/me`, and attaches `Authorization: Bearer <token>` to every protected request.
+   - The frontend keeps the JWT in memory during navigation and attaches `Authorization: Bearer <token>` to every protected request (so every fresh visit to `http://localhost:5174` starts at `/login`).
 2. **Event Discovery & Multi-Criteria Search**:
    - `GET /api/events` returns upcoming events (`dateTime > now`) sorted chronologically.
    - `GET /api/events/search` filters events by `name`, `venue`, `category`, `startDate`–`endDate`, and `minPrice`–`maxPrice` with range validation and escaped `LIKE` patterns.

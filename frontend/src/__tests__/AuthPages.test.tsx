@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { authApi } from '../api/auth.api';
-import { ApiError } from '../api/client';
+import { ApiError, getStoredToken } from '../api/client';
 import { eventsApi } from '../api/events.api';
 import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
@@ -43,7 +43,7 @@ describe('Login & Registration Pages', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
     });
-    expect(window.localStorage.getItem('stagepass_auth_token')).toBe('jwt-token-123');
+    expect(getStoredToken()).toBe('jwt-token-123');
   });
 
   it('displays API authentication error when login fails', async () => {
