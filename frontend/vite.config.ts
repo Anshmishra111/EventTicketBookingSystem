@@ -96,7 +96,7 @@ function autoStartBackendPlugin(): Plugin {
 export default defineConfig({
   plugins: [react(), autoStartBackendPlugin()],
   server: {
-    port: 5173,
+    port: 5174,
     proxy: {
       '/api': {
         target: 'http://localhost:4000',
